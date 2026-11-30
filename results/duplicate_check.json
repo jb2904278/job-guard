@@ -1,0 +1,27 @@
+{
+  "test_postings": 3576,
+  "unseen_postings": 2780,
+  "fraud_in_test": 173,
+  "fraud_with_duplicate_in_train": 64,
+  "Keyword baseline": {
+    "accuracy": 0.9100719424460432,
+    "precision": 0.14213197969543148,
+    "recall": 0.25688073394495414,
+    "f1": 0.1830065359477124,
+    "pr_auc": 0.12065220721863923
+  },
+  "Logistic Regression": {
+    "accuracy": 0.9884892086330935,
+    "precision": 0.8811881188118812,
+    "recall": 0.8165137614678899,
+    "f1": 0.8476190476190476,
+    "pr_auc": 0.9092244782981438
+  },
+  "Random Forest": {
+    "accuracy": 0.9823741007194244,
+    "precision": 0.8571428571428571,
+    "recall": 0.6605504587155964,
+    "f1": 0.7461139896373057,
+    "pr_auc": 0.8350396653468446
+  }
+}
