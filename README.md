@@ -12,6 +12,8 @@ JobGuard is a small machine-learning app that estimates how likely a job posting
    Both ML models use class weighting because only about 5% of postings are fraudulent.
 3. **Training** (`train.py`): a stratified 80/20 split. The decision threshold is tuned on the training set with 5-fold cross-validation, models are scored on the test set, and the best model is saved by fraud-class F1.
 4. **App** (`app.py`): a Streamlit form where you paste a posting and get a Low / Medium / High risk label, its probability, and the reasons behind it.
+   - Each posting detail (logo, "About the company" section, screening questions, remote) is answered **Yes / No / Not sure**. For "Not sure", the app scores both answers and averages them, weighted by how common each is in the training data. It also shows the range of possible results.
+   - You can upload the company logo from the posting. This sets "logo shown" to Yes, because the model only uses whether a logo is present, not the image.
 
 ## Setup
 

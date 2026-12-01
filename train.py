@@ -255,7 +255,11 @@ def main(data_path: str, test_size: float):
         "best": best,
         "models": {n: fitted[n] for n in ml_names},
         "thresholds": {n: thresholds[n] for n in ml_names},
-        "metrics": {n: {k: results[n][k] for k in ["precision", "recall", "f1", "pr_auc"]}
+        # How common each detail is in training data; the app uses these
+        # when the user answers "Not sure".
+        "flag_prior": X_tr[["has_company_logo", "has_company_profile", "has_questions",
+                            "telecommuting"]].mean().round(3).to_dict(),
+        "metrics": {n: {k: results[n][k] for k in ["precision", "recall", "f1", "pr_auc", "accuracy"]}
                     for n in ml_names},
     }, MODELS / "jobguard.joblib", compress=3)
     print(f"Saved models/jobguard.joblib and charts in results/")

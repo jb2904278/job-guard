@@ -98,3 +98,26 @@ def explain(lr_pipeline: Pipeline, X_one: pd.DataFrame, top_n: int = 8):
         else row[0, idx] * coefs[idx]
     order = np.argsort(contrib)[::-1]
     return [(names[idx[i]], float(contrib[i])) for i in order[:top_n] if contrib[i] > 0]
+
+
+def forest_votes(rf_pipeline: Pipeline, X_one: pd.DataFrame):
+    """How many trees in the Random Forest vote 'fraudulent' for this posting."""
+    vec = rf_pipeline.named_steps["features"].transform(X_one)
+    trees = rf_pipeline.named_steps["clf"].estimators_
+    votes = sum(int(t.predict(vec)[0] == 1) for t in trees)
+    return votes, len(trees)
+
+
+def forest_top_features(rf_pipeline: Pipeline, X_one: pd.DataFrame, top_n: int = 8):
+    """Features present in this posting that the forest relies on most overall.
+
+    Random Forest has no per-word weights; feature importance says how much each
+    feature helps the trees split real from fraudulent postings across the data.
+    """
+    vec = rf_pipeline.named_steps["features"].transform(X_one)
+    row = vec.tocsr() if hasattr(vec, "tocsr") else vec
+    present = row.nonzero()[1]
+    imp = rf_pipeline.named_steps["clf"].feature_importances_
+    names = feature_names(rf_pipeline)
+    order = present[np.argsort(imp[present])[::-1]]
+    return [(names[i], float(imp[i])) for i in order[:top_n] if imp[i] > 0]
